@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lacak Pesanan - SITUSKITA Affiliate System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="order-container">
+        <div class="order-card">
+            <div class="text-center mb-4">
+                <h1 style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 0.5rem;">SITUSKITA</h1>
+                <p style="color: var(--text-secondary);">Lacak Status Pesanan Anda</p>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <div id="trackingForm">
+                <div class="form-group">
+                    <label for="orderCode" class="form-label">Kode Pesanan</label>
+                    <input type="text" id="orderCode" class="form-input" placeholder="Masukkan kode pesanan Anda (contoh: ORD-20251101-001)" required>
+                </div>
+                
+                <button type="button" id="trackBtn" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Lacak Pesanan
+                </button>
+            </div>
+
+            <div id="trackingResult" style="display: none;">
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="text-center mb-3">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 0.5rem;">Status Pesanan</h3>
+                        <div id="orderStatusBadge" style="display: inline-block;"></div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Kode Pesanan</label>
+                            <p id="resultOrderCode" style="font-weight: 600; color: var(--text-primary); margin: 0;"></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Nama Pemesan</label>
+                            <p id="resultBuyerName" style="font-weight: 600; color: var(--text-primary); margin: 0;"></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <p id="resultBuyerEmail" style="font-weight: 600; color: var(--text-primary); margin: 0;"></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">WhatsApp</label>
+                            <p id="resultBuyerPhone" style="font-weight: 600; color: var(--text-primary); margin: 0;"></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Jenis Website</label>
+                            <p id="resultWebsiteType" style="font-weight: 600; color: var(--text-primary); margin: 0;"></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Harga</label>
+                            <p id="resultPrice" style="font-weight: 600; color: var(--primary-blue); margin: 0;"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Sales Terkait</label>
+                        <p id="resultSales" style="font-weight: 600; color: var(--text-primary); margin: 0;"></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Catatan</label>
+                        <p id="resultNotes" style="font-weight: 600; color: var(--text-primary); margin: 0;"></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tanggal Pemesanan</label>
+                        <p id="resultOrderDate" style="font-weight: 600; color: var(--text-primary); margin: 0;"></p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button onclick="backToTracking()" class="btn btn-secondary">Kembali</button>
+                    <a href="order.html" class="btn btn-primary">Pesan Lagi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/track.js"></script>
+    <script>
+        // Back to tracking form
+        function backToTracking() {
+            document.getElementById('trackingResult').style.display = 'none';
+            document.getElementById('trackingForm').style.display = 'block';
+            document.getElementById('orderCode').value = '';
+        }
+
+        // Check if there's a last order code from session
+        document.addEventListener('DOMContentLoaded', () => {
+            const lastOrderCode = sessionStorage.getItem('lastOrderCode');
+            if (lastOrderCode) {
+                document.getElementById('orderCode').value = lastOrderCode;
+                sessionStorage.removeItem('lastOrderCode');
+            }
+        });
+    </script>
+</body>
+</html>

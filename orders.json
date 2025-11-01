@@ -1,0 +1,47 @@
+[
+  {
+    "id": "order_111111111",
+    "orderCode": "ORD-20251101-001",
+    "buyerName": "Budi Santoso",
+    "buyerEmail": "budi@company.com",
+    "buyerPhone": "081234567890",
+    "websiteType": "Website Company Profile",
+    "price": 1500000,
+    "notes": "Butuh website untuk perusahaan konstruksi",
+    "status": "paid",
+    "salesId": "sales_987654321",
+    "referralCode": "REF202511001",
+    "createdAt": "2025-11-01T10:00:00.000Z",
+    "updatedAt": "2025-11-01T10:30:00.000Z"
+  },
+  {
+    "id": "order_222222222",
+    "orderCode": "ORD-20251101-002",
+    "buyerName": "Siti Nurhaliza",
+    "buyerEmail": "siti@toko.com",
+    "buyerPhone": "082345678901",
+    "websiteType": "Toko Online (E-commerce)",
+    "price": 5000000,
+    "notes": "Toko online untuk produk fashion",
+    "status": "waiting",
+    "salesId": "sales_987654321",
+    "referralCode": "REF202511001",
+    "createdAt": "2025-11-01T11:00:00.000Z",
+    "updatedAt": "2025-11-01T11:00:00.000Z"
+  },
+  {
+    "id": "order_333333333",
+    "orderCode": "ORD-20251101-003",
+    "buyerName": "Andi Wijaya",
+    "buyerEmail": "andi@startup.com",
+    "buyerPhone": "083456789012",
+    "websiteType": "Website UMKM/Startup",
+    "price": 1000000,
+    "notes": "Website sederhana untuk startup baru",
+    "status": "processing",
+    "salesId": null,
+    "referralCode": null,
+    "createdAt": "2025-11-01T12:00:00.000Z",
+    "updatedAt": "2025-11-01T13:00:00.000Z"
+  }
+]

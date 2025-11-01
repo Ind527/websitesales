@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Website - SITUSKITA Affiliate System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="order-container">
+        <div class="order-card">
+            <div class="text-center mb-4">
+                <h1 style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 0.5rem;">SITUSKITA</h1>
+                <p style="color: var(--text-secondary);">Pesan Website Profesional untuk Bisnis Anda</p>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <form id="orderForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="buyerName" class="form-label">Nama Lengkap</label>
+                        <input type="text" id="buyerName" class="form-input" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="buyerEmail" class="form-label">Email</label>
+                        <input type="email" id="buyerEmail" class="form-input" placeholder="Masukkan email Anda" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="buyerPhone" class="form-label">Nomor WhatsApp</label>
+                        <input type="tel" id="buyerPhone" class="form-input" placeholder="Masukkan nomor WhatsApp Anda" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="websiteType" class="form-label">Jenis Website</label>
+                        <select id="websiteType" class="form-select" required>
+                            <option value="">Pilih jenis website</option>
+                            <option value="Website Company Profile" data-price="1500000">Website Company Profile – Mulai Rp 1,5 Jt</option>
+                            <option value="Toko Online (E-commerce)" data-price="5000000">Toko Online (E-commerce) – Mulai Rp 5 Jt</option>
+                            <option value="Landing Page Campaign" data-price="2500000">Landing Page Campaign – Mulai Rp 2,5 Jt</option>
+                            <option value="Sistem Reservasi/Booking" data-price="4000000">Sistem Reservasi/Booking – Mulai Rp 4 Jt</option>
+                            <option value="Website UMKM/Startup" data-price="1000000">Website UMKM/Startup – Mulai Rp 1 Jt</option>
+                            <option value="Custom Web App" data-price="0">Custom Web App – Konsultasi</option>
+                            <option value="SEO & Maintenance" data-price="800000">SEO & Maintenance – Mulai Rp 800 Rb/Bulan</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes" class="form-label">Catatan Tambahan</label>
+                    <textarea id="notes" class="form-input" rows="4" placeholder="Jelaskan kebutuhan website Anda secara detail (optional)"></textarea>
+                </div>
+                
+                <div class="form-group" id="priceInfo" style="display: none;">
+                    <div class="card" style="background: var(--gray-soft);">
+                        <h4 style="margin-bottom: 0.5rem;">Estimasi Harga</h4>
+                        <p id="selectedPrice" style="font-size: 1.5rem; color: var(--primary-blue); margin: 0;"></p>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Pesan Sekarang
+                </button>
+            </form>
+
+            <div id="orderSuccess" style="display: none; text-align: center; padding: 2rem;">
+                <div style="background: #d1fae5; padding: 2rem; border-radius: var(--radius-xl); margin-bottom: 1rem;">
+                    <h3 style="color: #065f46; margin-bottom: 1rem;">Terima Kasih!</h3>
+                    <p style="color: #065f46; margin-bottom: 1rem;">
+                        Pesanan Anda telah kami terima. Simpan kode pesanan Anda untuk pelacakan.
+                    </p>
+                    <div style="background: white; padding: 1rem; border-radius: var(--radius-lg); margin: 1rem 0;">
+                        <h4 style="margin-bottom: 0.5rem;">Kode Pesanan Anda:</h4>
+                        <p id="orderCode" style="font-size: 1.5rem; font-weight: bold; color: var(--primary-blue); margin: 0;"></p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button onclick="copyOrderCode()" class="btn btn-primary">Salin Kode</button>
+                    <a href="track.html" class="btn btn-secondary">Lacak Pesanan</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/referral.js"></script>
+    <script>
+        // Copy order code function
+        function copyOrderCode() {
+            const orderCode = document.getElementById('orderCode').textContent;
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(orderCode).then(() => {
+                    showAlert('Kode pesanan berhasil disalin!', 'success');
+                });
+            } else {
+                const textArea = document.createElement('textarea');
+                textArea.value = orderCode;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showAlert('Kode pesanan berhasil disalin!', 'success');
+            }
+        }
+
+        // Show alert function
+        function showAlert(message, type = 'info') {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type} show`;
+            
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "admin_123456789",
+    "email": "admin@situskita.site",
+    "password": "STP@2025",
+    "role": "admin",
+    "name": "Administrator",
+    "status": "active",
+    "createdAt": "2025-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "sales_987654321",
+    "email": "sales@example.com",
+    "password": "sales123",
+    "role": "sales",
+    "name": "John Doe Sales",
+    "status": "active",
+    "referralCode": "REF202511001",
+    "createdAt": "2025-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "sales_456789123",
+    "email": "sales2@example.com",
+    "password": "sales456",
+    "role": "sales",
+    "name": "Jane Smith Sales",
+    "status": "inactive",
+    "referralCode": "REF202511002",
+    "createdAt": "2025-11-01T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SITUSKITA Affiliate System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="dashboard-nav">
+                    <div class="dashboard-logo">SITUSKITA</div>
+                    <div class="user-info">
+                        <span id="userName">Admin</span>
+                        <a href="#" id="logoutBtn" class="logout-btn">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Dashboard Admin</h2>
+                    <button id="addSalesBtn" class="btn btn-primary">Tambah Sales</button>
+                </div>
+                
+                <div class="d-flex gap-4 mb-4">
+                    <div class="card" style="flex: 1;">
+                        <h3>Total Sales</h3>
+                        <p id="totalSales" style="font-size: 2rem; color: var(--primary-blue); margin: 0;">0</p>
+                    </div>
+                    <div class="card" style="flex: 1;">
+                        <h3>Total Order</h3>
+                        <p id="totalOrders" style="font-size: 2rem; color: var(--primary-blue); margin: 0;">0</p>
+                    </div>
+                    <div class="card" style="flex: 1;">
+                        <h3>Total Komisi</h3>
+                        <p id="totalCommission" style="font-size: 2rem; color: var(--accent-gold); margin: 0;">Rp 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Manajemen Sales</h3>
+                </div>
+                <div class="table-container">
+                    <table class="table" id="salesTable">
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Kode Referral</th>
+                                <th>Status</th>
+                                <th>Komisi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Semua Order</h3>
+                </div>
+                <div class="table-container">
+                    <table class="table" id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Kode Order</th>
+                                <th>Nama Buyer</th>
+                                <th>Jenis Website</th>
+                                <th>Harga</th>
+                                <th>Status</th>
+                                <th>Sales</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tambah/Edit Sales -->
+    <div id="salesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Tambah Sales</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="salesForm">
+                <input type="hidden" id="salesId">
+                <div class="form-group">
+                    <label for="salesName" class="form-label">Nama Lengkap</label>
+                    <input type="text" id="salesName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="salesEmail" class="form-label">Email</label>
+                    <input type="email" id="salesEmail" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="salesPassword" class="form-label">Password</label>
+                    <input type="password" id="salesPassword" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="salesReferral" class="form-label">Kode Referral</label>
+                    <input type="text" id="salesReferral" class="form-input" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="salesStatus" class="form-label">Status</label>
+                    <select id="salesStatus" class="form-select" required>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Nonaktif</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edit Status Order -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Status Order</h3>
+                <button class="close-modal" id="closeOrderModal">&times;</button>
+            </div>
+            <form id="orderStatusForm">
+                <input type="hidden" id="orderId">
+                <div class="form-group">
+                    <label for="orderStatus" class="form-label">Status Order</label>
+                    <select id="orderStatus" class="form-select" required>
+                        <option value="waiting">Menunggu Pembayaran</option>
+                        <option value="paid">Dibayar</option>
+                        <option value="processing">Dalam Proses</option>
+                        <option value="completed">Selesai</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                    <button type="button" class="btn btn-secondary" id="cancelOrderBtn">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>
